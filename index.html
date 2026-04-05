@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мій Край — Творче об'єднання талановитих людей</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          teal: {
+            50:  '#edf8f6',
+            100: '#d0eeea',
+            200: '#a1ddd5',
+            300: '#67c5ba',
+            400: '#35a89c',
+            500: '#1a8a7c',
+            600: '#0f7b6c',
+            700: '#0c6459',
+            800: '#0a4f47',
+            900: '#083c36',
+          },
+          ember: {
+            50:  '#fef2ed',
+            100: '#fde0d3',
+            200: '#fbb99f',
+            300: '#f7896b',
+            400: '#f05a37',
+            500: '#e84b1c',
+            600: '#c93c13',
+            700: '#a82e0d',
+            800: '#852309',
+            900: '#621a07',
+          },
+        },
+        fontFamily: {
+          display: ['Playfair Display', 'Georgia', 'serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+        },
+        letterSpacing: {
+          tighter: '-0.04em',
+          tight: '-0.02em',
+        },
+        lineHeight: {
+          relaxed: '1.7',
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ─── Base ─── */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.7;
+    background: #f8faf9;
+    color: #0a2e28;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  .dark body, body.dark {
+    background: #091815;
+    color: #e8f5f2;
+  }
+
+  /* ─── Grain texture ─── */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  /* ─── Hero radial gradients ─── */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, rgba(26,138,124,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(232,75,28,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 80% at 50% 50%, rgba(26,138,124,0.05) 0%, transparent 100%),
+      #f8faf9;
+  }
+  .dark .hero-bg {
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, rgba(26,138,124,0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(232,75,28,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 80% at 50% 50%, rgba(10,79,71,0.18) 0%, transparent 100%),
+      #091815;
+  }
+
+  /* ─── Floating pixels (Ukrainian embroidery motif) ─── */
+  .pixel-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 8px);
+    gap: 3px;
+    opacity: 0.35;
+  }
+  .pixel { width: 8px; height: 8px; border-radius: 1px; }
+
+  /* ─── Nav ─── */
+  .nav-blur {
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    background: rgba(248,250,249,0.82);
+    border-bottom: 1px solid rgba(26,138,124,0.12);
+  }
+  .dark .nav-blur {
+    background: rgba(9,24,21,0.85);
+    border-bottom: 1px solid rgba(26,138,124,0.18);
+  }
+
+  /* ─── Layered shadows ─── */
+  .shadow-teal {
+    box-shadow:
+      0 1px 2px rgba(15,123,108,0.06),
+      0 4px 12px rgba(15,123,108,0.10),
+      0 16px 40px rgba(15,123,108,0.08);
+  }
+  .shadow-ember {
+    box-shadow:
+      0 1px 2px rgba(201,60,19,0.08),
+      0 4px 12px rgba(201,60,19,0.14),
+      0 16px 40px rgba(201,60,19,0.10);
+  }
+
+  /* ─── Btn base ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s ease, background 0.18s ease;
+    border: none;
+    text-decoration: none;
+  }
+  .btn:hover  { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0px); }
+  .btn:focus-visible { outline: 3px solid rgba(26,138,124,0.5); outline-offset: 3px; }
+
+  .btn-primary {
+    background: #0f7b6c;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(15,123,108,0.30);
+  }
+  .btn-primary:hover { background: #0c6459; box-shadow: 0 6px 24px rgba(15,123,108,0.40); }
+
+  .btn-ember {
+    background: #e84b1c;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(232,75,28,0.30);
+  }
+  .btn-ember:hover { background: #c93c13; box-shadow: 0 6px 24px rgba(232,75,28,0.40); }
+
+  .btn-outline {
+    background: transparent;
+    color: #0f7b6c;
+    border: 2px solid #0f7b6c;
+  }
+  .btn-outline:hover { background: rgba(15,123,108,0.07); }
+  .dark .btn-outline { color: #35a89c; border-color: #35a89c; }
+  .dark .btn-outline:hover { background: rgba(53,168,156,0.10); }
+
+  /* ─── Card ─── */
+  .card {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 2px 4px rgba(15,123,108,0.06),
+      0 8px 24px rgba(15,123,108,0.14),
+      0 32px 64px rgba(15,123,108,0.10);
+  }
+
+  /* ─── Section divider ─── */
+  .wave-divider svg { display: block; }
+
+  /* ─── Ticket block ─── */
+  .ticket-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 40%, rgba(232,75,28,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 85% 60%, rgba(26,138,124,0.20) 0%, transparent 60%),
+      #0f7b6c;
+  }
+  .dark .ticket-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 40%, rgba(232,75,28,0.20) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 85% 60%, rgba(15,123,108,0.35) 0%, transparent 60%),
+      #0c3d36;
+  }
+
+  /* ─── Stork float ─── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33%       { transform: translateY(-14px) rotate(0.8deg); }
+    66%       { transform: translateY(-6px) rotate(-0.4deg); }
+  }
+  .float-anim { animation: float 7s ease-in-out infinite; }
+
+  /* ─── Pixel drift ─── */
+  @keyframes pixelDrift {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50%       { opacity: 0.45; transform: scale(1.06); }
+  }
+  .pixel-drift { animation: pixelDrift 4s ease-in-out infinite; }
+
+  /* ─── Fade up ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .fade-up-d1 { animation-delay: 0.10s; }
+  .fade-up-d2 { animation-delay: 0.22s; }
+  .fade-up-d3 { animation-delay: 0.34s; }
+  .fade-up-d4 { animation-delay: 0.46s; }
+
+  /* ─── Scroll reveal ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── Curtain / hero text shimmer ─── */
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .text-shimmer {
+    background: linear-gradient(90deg, #0f7b6c 0%, #35a89c 40%, #e84b1c 60%, #0f7b6c 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* ─── Instagram grid pulse ─── */
+  @keyframes igPulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.03); }
+  }
+  .ig-thumb:hover { animation: igPulse 0.4s ease; }
+  .ig-thumb {
+    overflow: hidden;
+    border-radius: 1rem;
+    transition: box-shadow 0.2s ease;
+  }
+  .ig-thumb:hover { box-shadow: 0 8px 32px rgba(15,123,108,0.25); }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(15,123,108,0.3); border-radius: 99px; }
+
+  /* ─── Dark mode card ─── */
+  .dark .bg-white { background-color: #0e2520; }
+  .dark .bg-gray-50 { background-color: #0a1f1c; }
+  .dark .text-gray-700 { color: #9ecfc8; }
+  .dark .text-gray-600 { color: #7dbdb5; }
+  .dark .text-gray-500 { color: #5ea49c; }
+  .dark .border-gray-100 { border-color: rgba(26,138,124,0.15); }
+  .dark .border-gray-200 { border-color: rgba(26,138,124,0.15); }
+
+  /* ─── Typewriter cursor ─── */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  .cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+    color: #e84b1c;
+    margin-left: 2px;
+  }
+
+  /* ─── Mobile menu ─── */
+  #mobile-menu {
+    transition: max-height 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  #mobile-menu.open {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  /* ─── Theme toggle icon ─── */
+  .theme-icon-sun  { display: none; }
+  .theme-icon-moon { display: block; }
+  .dark .theme-icon-sun  { display: block; }
+  .dark .theme-icon-moon { display: none; }
+</style>
+</head>
+
+<body class="grain antialiased">
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <img src="project_assets/Mykrai.png" alt="Мій Край" class="h-10 w-10 object-contain rounded-full transition-transform duration-300 group-hover:scale-110" />
+      <span class="font-display font-bold text-teal-600 dark:text-teal-400 text-lg leading-tight hidden sm:block">
+        Мій Край
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"    class="text-sm font-medium text-gray-700 hover:text-teal-600 dark:text-gray-300 dark:hover:text-teal-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Про нас</a>
+      <a href="#events"   class="text-sm font-medium text-gray-700 hover:text-teal-600 dark:text-gray-300 dark:hover:text-teal-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Вистави</a>
+      <a href="#tickets"  class="text-sm font-medium text-gray-700 hover:text-teal-600 dark:text-gray-300 dark:hover:text-teal-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Квитки</a>
+      <a href="#gallery"  class="text-sm font-medium text-gray-700 hover:text-teal-600 dark:text-gray-300 dark:hover:text-teal-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Галерея</a>
+      <a href="#contact"  class="text-sm font-medium text-gray-700 hover:text-teal-600 dark:text-gray-300 dark:hover:text-teal-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Контакти</a>
+    </div>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-3">
+      <!-- Theme toggle -->
+      <button id="theme-toggle" aria-label="Перемкнути тему"
+        class="w-9 h-9 rounded-full flex items-center justify-center text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+        <!-- Moon -->
+        <svg class="theme-icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <!-- Sun -->
+        <svg class="theme-icon-sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5" stroke-width="2"/>
+          <path stroke-linecap="round" stroke-width="2" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+
+      <a href="#tickets" class="btn btn-ember hidden sm:inline-flex text-sm py-2 px-5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+        Квитки
+      </a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+        aria-label="Меню" aria-expanded="false">
+        <span class="block w-5 h-0.5 bg-teal-700 dark:bg-teal-400 rounded transition-transform duration-200" id="ham-1"></span>
+        <span class="block w-5 h-0.5 bg-teal-700 dark:bg-teal-400 rounded transition-opacity duration-200" id="ham-2"></span>
+        <span class="block w-5 h-0.5 bg-teal-700 dark:bg-teal-400 rounded transition-transform duration-200" id="ham-3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden px-6 pb-4">
+    <div class="flex flex-col gap-3 pt-2">
+      <a href="#about"   class="mobile-link py-2 text-gray-700 dark:text-gray-300 font-medium hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Про нас</a>
+      <a href="#events"  class="mobile-link py-2 text-gray-700 dark:text-gray-300 font-medium hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Вистави</a>
+      <a href="#tickets" class="mobile-link py-2 text-gray-700 dark:text-gray-300 font-medium hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Квитки</a>
+      <a href="#gallery" class="mobile-link py-2 text-gray-700 dark:text-gray-300 font-medium hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Галерея</a>
+      <a href="#contact" class="mobile-link py-2 text-gray-700 dark:text-gray-300 font-medium hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Контакти</a>
+      <a href="#tickets" class="btn btn-ember mt-2 justify-center">Придбати квитки</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex items-center pt-16 relative overflow-hidden">
+
+  <!-- Pixel decorations (mimic logo pattern) -->
+  <div class="absolute top-20 right-12 pixel-drift" style="animation-delay:0s;">
+    <div class="pixel-grid" id="pixel-top-right"></div>
+  </div>
+  <div class="absolute bottom-20 left-10 pixel-drift" style="animation-delay:1.5s;">
+    <div class="pixel-grid" id="pixel-bottom-left"></div>
+  </div>
+  <div class="absolute top-1/2 right-4 pixel-drift hidden lg:block" style="animation-delay:2.5s; transform:translateY(-50%);">
+    <div class="pixel-grid" id="pixel-mid-right"></div>
+  </div>
+
+  <!-- Floating stork silhouette -->
+  <div class="absolute right-10 top-1/2 -translate-y-1/2 opacity-10 dark:opacity-[0.07] float-anim hidden xl:block pointer-events-none select-none">
+    <svg viewBox="0 0 220 280" width="220" fill="#0f7b6c" xmlns="http://www.w3.org/2000/svg">
+      <!-- Simple stork silhouette path approximation -->
+      <ellipse cx="120" cy="100" rx="28" ry="38" />
+      <ellipse cx="136" cy="74" rx="12" ry="18" transform="rotate(-20 136 74)"/>
+      <rect x="140" y="58" width="42" height="7" rx="3.5" transform="rotate(-10 140 58)"/>
+      <ellipse cx="100" cy="130" rx="18" ry="12" transform="rotate(15 100 130)"/>
+      <rect x="110" y="138" width="10" height="70" rx="5"/>
+      <rect x="108" y="205" width="30" height="8" rx="4" transform="rotate(-5 108 205)"/>
+      <rect x="110" y="205" width="8" height="30" rx="4"/>
+      <rect x="104" y="232" width="22" height="6" rx="3"/>
+      <ellipse cx="80" cy="130" rx="40" ry="14" transform="rotate(-20 80 130)"/>
+      <ellipse cx="62" cy="118" rx="32" ry="10" transform="rotate(-35 62 118)"/>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-24 lg:py-32 relative z-10 w-full">
+    <div class="max-w-3xl">
+
+      <!-- Tagline chip -->
+      <div class="fade-up fade-up-d1 inline-flex items-center gap-2 bg-teal-50 dark:bg-teal-900/30 border border-teal-200 dark:border-teal-700/50 text-teal-700 dark:text-teal-300 rounded-full px-4 py-1.5 text-sm font-medium mb-8">
+        <span class="w-2 h-2 rounded-full bg-ember-500 inline-block"></span>
+        Творче об'єднання талановитих людей
+      </div>
+
+      <!-- Heading -->
+      <h1 class="fade-up fade-up-d2 font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tighter text-gray-900 dark:text-white mb-6">
+        <span class="text-shimmer">Мій&nbsp;Край</span><br/>
+        <span class="text-gray-900 dark:text-white">— це&nbsp;місце, де</span><br/>
+        <span class="text-gray-900 dark:text-white">народжується</span><br/>
+        <span class="text-ember-500">мистецтво</span>
+      </h1>
+
+      <!-- Typewriter sub -->
+      <p class="fade-up fade-up-d3 text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-xl leading-relaxed">
+        <span id="typewriter" class="cursor"></span>
+      </p>
+
+      <!-- CTAs -->
+      <div class="fade-up fade-up-d4 flex flex-wrap gap-4">
+        <a href="#events" class="btn btn-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          Наші вистави
+        </a>
+        <a href="#tickets" class="btn btn-ember">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+          </svg>
+          Придбати квитки
+        </a>
+        <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="fade-up mt-16 flex flex-wrap gap-10">
+        <div>
+          <div class="font-display font-black text-4xl text-teal-600 dark:text-teal-400">10+</div>
+          <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">років на сцені</div>
+        </div>
+        <div>
+          <div class="font-display font-black text-4xl text-ember-500">50+</div>
+          <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">унікальних вистав</div>
+        </div>
+        <div>
+          <div class="font-display font-black text-4xl text-teal-600 dark:text-teal-400">5000+</div>
+          <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">глядачів щороку</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="absolute bottom-0 left-0 right-0 wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-16 fill-white dark:fill-[#0a1f1c]" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════ -->
+<section id="about" class="bg-white dark:bg-[#0a1f1c] py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Image collage -->
+      <div class="reveal relative">
+        <div class="grid grid-cols-2 gap-4">
+          <img src="https://placehold.co/400x520/0f7b6c/ffffff?text=На+сцені" alt="На сцені"
+            class="rounded-2xl w-full h-64 object-cover shadow-teal" style="grid-row: span 2;" />
+          <img src="https://placehold.co/400x240/e84b1c/ffffff?text=Репетиція" alt="Репетиція"
+            class="rounded-2xl w-full h-28 object-cover" />
+          <img src="https://placehold.co/400x240/0c6459/ffffff?text=Колектив" alt="Колектив"
+            class="rounded-2xl w-full h-28 object-cover" />
+        </div>
+        <!-- Badge -->
+        <div class="absolute -bottom-5 -right-4 bg-ember-500 text-white rounded-2xl px-5 py-3 shadow-ember">
+          <div class="font-display font-bold text-2xl">10+</div>
+          <div class="text-xs opacity-90">років на сцені</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal" style="transition-delay: 0.12s;">
+        <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-medium text-sm mb-4">
+          <span class="w-8 h-0.5 bg-teal-600 dark:bg-teal-400 rounded"></span>
+          Про нас
+        </div>
+        <h2 class="font-display font-black text-4xl sm:text-5xl text-gray-900 dark:text-white leading-tight tracking-tight mb-6">
+          Творчість, що<br/><span class="text-teal-600 dark:text-teal-400">єднає серця</span>
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-5">
+          <strong class="text-gray-900 dark:text-white">«Мій Край»</strong> — це творче театральне об'єднання, яке об'єднує талановитих акторів, режисерів та художників, закоханих у сцену і мистецтво.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+          Ми ставимо вистави, що торкаються душі: від класичної драми до сучасних авторських постановок. Наша місія — нести красу рідного краю через театральне мистецтво, зберігаючи культурну спадщину та відкриваючи нові горизонти.
+        </p>
+
+        <!-- Features -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-800 dark:text-gray-200 text-sm">Авторські постановки</div>
+              <div class="text-gray-500 dark:text-gray-400 text-sm">Оригінальні сценарії та режисура</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-ember-50 dark:bg-ember-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-ember-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-800 dark:text-gray-200 text-sm">Молодий колектив</div>
+              <div class="text-gray-500 dark:text-gray-400 text-sm">Енергія та свіжий погляд</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-800 dark:text-gray-200 text-sm">Культурна місія</div>
+              <div class="text-gray-500 dark:text-gray-400 text-sm">Збереження спадщини краю</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-ember-50 dark:bg-ember-900/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-ember-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-800 dark:text-gray-200 text-sm">Любов до мистецтва</div>
+              <div class="text-gray-500 dark:text-gray-400 text-sm">Кожна вистава — це серце</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     EVENTS
+════════════════════════════════════════════════ -->
+<section id="events" class="bg-gray-50 dark:bg-[#091815] py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 text-ember-500 font-medium text-sm mb-4">
+        <span class="w-8 h-0.5 bg-ember-500 rounded"></span>
+        Афіша
+        <span class="w-8 h-0.5 bg-ember-500 rounded"></span>
+      </div>
+      <h2 class="font-display font-black text-4xl sm:text-5xl text-gray-900 dark:text-white tracking-tight mb-4">
+        Найближчі вистави
+      </h2>
+      <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">
+        Поринь у світ театру разом з нами. Кожна вистава — неповторна подорож.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Event Card 1 -->
+      <article class="card bg-white dark:bg-[#0e2520] shadow-teal reveal group">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/600x360/0f7b6c/ffffff?text=Вистава+1" alt="Вистава 1" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute top-3 left-3 bg-ember-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Прем'єра</div>
+          <div class="absolute bottom-3 left-3 text-white font-semibold text-sm">12 квітня 2026</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-2">«Тіні забутих предків»</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">Поетична драма за мотивами М. Коцюбинського. Вистава про кохання, втрату і силу духу.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Міський театр
+            </div>
+            <a href="https://internet-bilet.ua/" target="_blank" rel="noopener"
+              class="btn btn-primary text-sm py-2 px-4 gap-1.5">
+              Квиток
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event Card 2 -->
+      <article class="card bg-white dark:bg-[#0e2520] shadow-teal reveal group" style="transition-delay:0.08s;">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/600x360/e84b1c/ffffff?text=Вистава+2" alt="Вистава 2" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-3 text-white font-semibold text-sm">25 квітня 2026</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-2">«Мамо, я живий!»</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">Сучасна авторська постановка про стійкість і любов у складні часи. Разом ми сильніші.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Культурний центр
+            </div>
+            <a href="https://internet-bilet.ua/" target="_blank" rel="noopener"
+              class="btn btn-primary text-sm py-2 px-4 gap-1.5">
+              Квиток
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event Card 3 -->
+      <article class="card bg-white dark:bg-[#0e2520] shadow-teal reveal group" style="transition-delay:0.16s;">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/600x360/0c6459/ffffff?text=Вистава+3" alt="Вистава 3" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute top-3 left-3 bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">Дитяча</div>
+          <div class="absolute bottom-3 left-3 text-white font-semibold text-sm">10 травня 2026</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-2">«Казка мого краю»</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">Чарівна дитяча вистава з елементами фольклору. Для найменших глядачів та їхніх родин.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Зала «Мій Край»
+            </div>
+            <a href="https://internet-bilet.ua/" target="_blank" rel="noopener"
+              class="btn btn-primary text-sm py-2 px-4 gap-1.5">
+              Квиток
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="text-center mt-10 reveal">
+      <a href="https://internet-bilet.ua/" target="_blank" rel="noopener" class="btn btn-outline">
+        Переглянути всі вистави
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TICKETS (Internet-bilet block)
+════════════════════════════════════════════════ -->
+<section id="tickets" class="py-24 relative overflow-hidden">
+  <div class="ticket-bg absolute inset-0"></div>
+
+  <!-- Decorative circles -->
+  <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/5 border border-white/10 pointer-events-none"></div>
+  <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-white/5 border border-white/10 pointer-events-none"></div>
+
+  <!-- Pixel pattern top -->
+  <div class="absolute top-6 left-1/2 -translate-x-1/2 pixel-drift opacity-20">
+    <div class="pixel-grid" id="pixel-ticket-top"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: text -->
+      <div class="text-white reveal">
+        <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white/90 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+          </svg>
+          Придбати квитки онлайн
+        </div>
+        <h2 class="font-display font-black text-4xl sm:text-5xl leading-tight tracking-tight mb-5">
+          Забронюй місце<br/>у театрі вже зараз
+        </h2>
+        <p class="text-white/75 leading-relaxed mb-8 text-lg">
+          Квитки на всі наші вистави доступні на платформі <strong class="text-white">Інтернет-білет</strong> — зручно, швидко та безпечно. Вибирай місця, оплачуй онлайн і отримуй електронний квиток.
+        </p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            Вибір конкретних місць у залі
+          </li>
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            Електронний квиток на e-mail або телефон
+          </li>
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            Безпечна оплата картою
+          </li>
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            Повернення у разі скасування
+          </li>
+        </ul>
+        <a href="https://internet-bilet.ua/" target="_blank" rel="noopener"
+          class="btn bg-white text-teal-700 hover:bg-teal-50 hover:text-teal-800 shadow-[0_4px_20px_rgba(0,0,0,0.25)] text-base px-8 py-3.5 font-bold focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-600">
+          <svg class="w-5 h-5 text-ember-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+          </svg>
+          Перейти на Інтернет-білет
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Right: ticket visual -->
+      <div class="reveal flex justify-center" style="transition-delay:0.1s;">
+        <div class="relative">
+          <!-- Main ticket card -->
+          <div class="bg-white dark:bg-[#0e2520] rounded-3xl p-6 w-80 shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
+            <div class="flex items-center justify-between mb-4">
+              <img src="project_assets/Mykrai.png" alt="Мій Край" class="h-10 w-10 rounded-full object-contain" />
+              <span class="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 px-3 py-1 rounded-full">Квиток</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-1">«Тіні забутих предків»</h3>
+            <p class="text-gray-400 text-sm mb-5">Мій Край — Творче об'єднання</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-gray-50 dark:bg-[#091815] rounded-xl p-3">
+                <div class="text-xs text-gray-400 mb-1">Дата</div>
+                <div class="text-sm font-semibold text-gray-800 dark:text-gray-200">12 квітня 2026</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-[#091815] rounded-xl p-3">
+                <div class="text-xs text-gray-400 mb-1">Час</div>
+                <div class="text-sm font-semibold text-gray-800 dark:text-gray-200">19:00</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-[#091815] rounded-xl p-3">
+                <div class="text-xs text-gray-400 mb-1">Ряд / Місце</div>
+                <div class="text-sm font-semibold text-gray-800 dark:text-gray-200">5 / 12</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-[#091815] rounded-xl p-3">
+                <div class="text-xs text-gray-400 mb-1">Ціна</div>
+                <div class="text-sm font-semibold text-ember-500">від 150 ₴</div>
+              </div>
+            </div>
+
+            <!-- Dashed divider -->
+            <div class="relative my-4">
+              <div class="border-t-2 border-dashed border-gray-200 dark:border-gray-700"></div>
+              <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-6 h-6 rounded-full bg-teal-600"></div>
+              <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-6 h-6 rounded-full bg-teal-600"></div>
+            </div>
+
+            <!-- Barcode -->
+            <div class="flex justify-center">
+              <div class="flex gap-0.5 items-end h-12">
+                <script>
+                  // Draw fake barcode inline
+                  document.write(Array.from({length:40}, () => {
+                    const h = 30 + Math.random()*18;
+                    const w = Math.random() > 0.5 ? 2 : 1;
+                    return `<div style="width:${w}px;height:${h}px;background:#0f7b6c;border-radius:1px;opacity:${0.5+Math.random()*0.5}"></div>`;
+                  }).join(''));
+                </script>
+              </div>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-2">internet-bilet.ua</p>
+          </div>
+
+          <!-- Floating badge -->
+          <div class="absolute -top-4 -right-4 bg-ember-500 text-white rounded-2xl px-4 py-2 text-center shadow-ember float-anim" style="animation-delay:0.5s;">
+            <div class="text-xs font-bold">ONLINE</div>
+            <div class="text-lg font-black">24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     INSTAGRAM / GALLERY
+════════════════════════════════════════════════ -->
+<section id="gallery" class="bg-white dark:bg-[#0a1f1c] py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-12 reveal">
+      <div>
+        <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-medium text-sm mb-4">
+          <span class="w-8 h-0.5 bg-teal-600 dark:bg-teal-400 rounded"></span>
+          Соціальні мережі
+        </div>
+        <h2 class="font-display font-black text-4xl sm:text-5xl text-gray-900 dark:text-white tracking-tight">
+          Ми в Instagram
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-sm leading-relaxed">
+          Слідкуй за нашим життям за лаштунками і першим дізнавайся про нові вистави.
+        </p>
+      </div>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener"
+        class="btn btn-outline flex-shrink-0 gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        @totl.my.krai
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal">
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb col-span-2 row-span-2 relative group">
+        <img src="https://placehold.co/600x600/0f7b6c/ffffff?text=📸" alt="Instagram" class="w-full h-full object-cover rounded-2xl min-h-[200px]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/e84b1c/ffffff?text=🎭" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/0c6459/ffffff?text=🌿" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/a82e0d/ffffff?text=🎬" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/35a89c/ffffff?text=✨" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/0f7b6c/ffffff?text=🎪" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/c93c13/ffffff?text=🎨" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="ig-thumb relative group">
+        <img src="https://placehold.co/300x300/083c36/ffffff?text=🦢" alt="Instagram" class="w-full h-full object-cover rounded-xl aspect-square" />
+        <div class="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TEAM / QUOTE
+════════════════════════════════════════════════ -->
+<section class="bg-gray-50 dark:bg-[#091815] py-24">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Quote -->
+    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+      <svg class="w-12 h-12 text-teal-200 dark:text-teal-800 mx-auto mb-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+      </svg>
+      <blockquote class="font-display font-bold text-2xl sm:text-3xl text-gray-800 dark:text-white leading-snug tracking-tight mb-6">
+        «Театр — це дзеркало душі. Ми не просто граємо ролі, ми живемо ними. Кожна вистава — це подарунок глядачеві від серця.»
+      </blockquote>
+      <cite class="text-gray-500 dark:text-gray-400 text-sm not-italic">— Художній керівник об'єднання «Мій Край»</cite>
+    </div>
+
+    <!-- Team -->
+    <div class="text-center mb-12 reveal">
+      <h2 class="font-display font-black text-4xl sm:text-5xl text-gray-900 dark:text-white tracking-tight mb-4">
+        Наш колектив
+      </h2>
+      <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">Талановиті люди, що вкладають душу в кожну постановку.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card bg-white dark:bg-[#0e2520] p-6 text-center reveal shadow-teal">
+        <img src="https://placehold.co/160x160/0f7b6c/ffffff?text=АК" alt="Актор" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-4 ring-teal-100 dark:ring-teal-900/50" />
+        <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-1">Олена Мельник</h3>
+        <p class="text-teal-600 dark:text-teal-400 text-sm font-medium mb-2">Художній керівник</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Режисер із понад 15 роками досвіду в театральному мистецтві.</p>
+      </div>
+      <div class="card bg-white dark:bg-[#0e2520] p-6 text-center reveal shadow-teal" style="transition-delay:0.08s;">
+        <img src="https://placehold.co/160x160/e84b1c/ffffff?text=РЖ" alt="Режисер" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-4 ring-ember-100 dark:ring-ember-900/20" />
+        <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-1">Василь Коваль</h3>
+        <p class="text-ember-500 text-sm font-medium mb-2">Провідний актор</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Заслужений артист, зірка головних ролей вже понад 10 сезонів.</p>
+      </div>
+      <div class="card bg-white dark:bg-[#0e2520] p-6 text-center reveal shadow-teal" style="transition-delay:0.16s;">
+        <img src="https://placehold.co/160x160/0c6459/ffffff?text=АК" alt="Актор" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-4 ring-teal-100 dark:ring-teal-900/50" />
+        <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-1">Ірина Бондар</h3>
+        <p class="text-teal-600 dark:text-teal-400 text-sm font-medium mb-2">Хореограф</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Майстер пластики та виразного руху на сцені.</p>
+      </div>
+      <div class="card bg-white dark:bg-[#0e2520] p-6 text-center reveal shadow-teal" style="transition-delay:0.24s;">
+        <img src="https://placehold.co/160x160/a82e0d/ffffff?text=ХД" alt="Художник" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-4 ring-ember-100 dark:ring-ember-900/20" />
+        <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-1">Максим Ткач</h3>
+        <p class="text-ember-500 text-sm font-medium mb-2">Художник-постановник</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Творець унікальних декорацій та візуального образу вистав.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════ -->
+<section id="contact" class="bg-white dark:bg-[#0a1f1c] py-24">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-medium text-sm mb-4">
+        <span class="w-8 h-0.5 bg-teal-600 dark:bg-teal-400 rounded"></span>
+        Контакти
+        <span class="w-8 h-0.5 bg-teal-600 dark:bg-teal-400 rounded"></span>
+      </div>
+      <h2 class="font-display font-black text-4xl sm:text-5xl text-gray-900 dark:text-white tracking-tight mb-4">
+        Зв'яжіться з нами
+      </h2>
+      <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto leading-relaxed">
+        Маєш питання? Хочеш приєднатись до нашого колективу? Ми завжди раді новим знайомствам!
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="card bg-gray-50 dark:bg-[#0e2520] p-6 text-center reveal">
+        <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Email</h3>
+        <a href="mailto:info@mykrai.ua" class="text-teal-600 dark:text-teal-400 text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">info@mykrai.ua</a>
+      </div>
+      <div class="card bg-gray-50 dark:bg-[#0e2520] p-6 text-center reveal" style="transition-delay:0.08s;">
+        <div class="w-12 h-12 rounded-2xl bg-ember-50 dark:bg-ember-900/20 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-ember-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Instagram</h3>
+        <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener" class="text-ember-500 text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded">@totl.my.krai</a>
+      </div>
+      <div class="card bg-gray-50 dark:bg-[#0e2520] p-6 text-center reveal" style="transition-delay:0.16s;">
+        <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Квитки</h3>
+        <a href="https://internet-bilet.ua/" target="_blank" rel="noopener" class="text-teal-600 dark:text-teal-400 text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">internet-bilet.ua</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="bg-gray-900 dark:bg-[#040d0b] text-white py-12">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="project_assets/Mykrai.png" alt="Мій Край" class="h-10 w-10 rounded-full object-contain" />
+          <div>
+            <div class="font-display font-bold text-lg text-white">Мій Край</div>
+            <div class="text-gray-400 text-xs">Творче об'єднання</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+          Творче театральне об'єднання талановитих людей. Мистецтво, що єднає серця.
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <div>
+        <h4 class="font-semibold text-white mb-4">Навігація</h4>
+        <ul class="space-y-2">
+          <li><a href="#about"   class="text-gray-400 text-sm hover:text-teal-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Про нас</a></li>
+          <li><a href="#events"  class="text-gray-400 text-sm hover:text-teal-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Вистави</a></li>
+          <li><a href="#tickets" class="text-gray-400 text-sm hover:text-teal-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Квитки</a></li>
+          <li><a href="#gallery" class="text-gray-400 text-sm hover:text-teal-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Галерея</a></li>
+          <li><a href="#contact" class="text-gray-400 text-sm hover:text-teal-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded">Контакти</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h4 class="font-semibold text-white mb-4">Слідкуй за нами</h4>
+        <a href="https://www.instagram.com/totl.my.krai" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+          <svg class="w-5 h-5 text-ember-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          </svg>
+          <div>
+            <div class="text-white text-sm font-medium">@totl.my.krai</div>
+            <div class="text-gray-500 text-xs">Instagram</div>
+          </div>
+        </a>
+
+        <div class="mt-6">
+          <a href="https://internet-bilet.ua/" target="_blank" rel="noopener" class="btn btn-ember text-sm py-2.5 px-5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+            Купити квитки
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-gray-500 text-sm">
+        © 2026 Мій Край — Творче об'єднання талановитих людей. Всі права захищені.
+      </p>
+      <div class="flex items-center gap-2 text-gray-500 text-xs">
+        <span>Квитки:</span>
+        <a href="https://internet-bilet.ua/" target="_blank" rel="noopener" class="text-teal-400 hover:text-teal-300 transition-colors">internet-bilet.ua</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// ─── Dark mode ───
+const html = document.documentElement;
+const toggle = document.getElementById('theme-toggle');
+const stored = localStorage.getItem('theme');
+if (stored === 'dark') {
+  html.classList.add('dark');
+}
+toggle.addEventListener('click', () => {
+  html.classList.toggle('dark');
+  localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+});
+
+// ─── Hamburger ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const ham1 = document.getElementById('ham-1');
+const ham2 = document.getElementById('ham-2');
+const ham3 = document.getElementById('ham-3');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  hamburger.setAttribute('aria-expanded', menuOpen);
+  if (menuOpen) {
+    ham1.style.transform = 'translateY(8px) rotate(45deg)';
+    ham2.style.opacity = '0';
+    ham3.style.transform = 'translateY(-8px) rotate(-45deg)';
+  } else {
+    ham1.style.transform = '';
+    ham2.style.opacity = '';
+    ham3.style.transform = '';
+  }
+});
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  ham1.style.transform = ham2.style.opacity = ham3.style.transform = '';
+}));
+
+// ─── Navbar scroll ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.boxShadow = window.scrollY > 20
+    ? '0 2px 20px rgba(15,123,108,0.12)'
+    : 'none';
+}, { passive: true });
+
+// ─── Pixel grids (Ukrainian embroidery pattern) ───
+function buildPixels(id, colors, pattern) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  pattern.forEach((c, i) => {
+    const px = document.createElement('div');
+    px.className = 'pixel';
+    px.style.background = c ? colors[c - 1] : 'transparent';
+    el.appendChild(px);
+  });
+}
+const teal = '#0f7b6c', ember = '#e84b1c', lt = '#a1ddd5';
+// 5×5 diamond-like pattern
+const pat = [
+  0,1,0,1,0,
+  1,2,1,2,1,
+  0,1,2,1,0,
+  1,2,1,2,1,
+  0,1,0,1,0,
+];
+buildPixels('pixel-top-right',    [teal, ember], pat);
+buildPixels('pixel-bottom-left',  [ember, teal], pat);
+buildPixels('pixel-mid-right',    [teal, lt],    pat);
+buildPixels('pixel-ticket-top',   [lt, teal],    pat);
+
+// ─── Typewriter ───
+const phrases = [
+  'Театр, що живе у серці краю.',
+  'Мистецтво, що єднає покоління.',
+  'Вистави, від яких завмирає дихання.',
+  'Творчість без меж і кордонів.',
+];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+function typewrite() {
+  const current = phrases[phraseIdx];
+  if (!deleting && charIdx <= current.length) {
+    tw.textContent = current.slice(0, charIdx++);
+    setTimeout(typewrite, 55 + Math.random() * 30);
+  } else if (!deleting && charIdx > current.length) {
+    deleting = true;
+    setTimeout(typewrite, 2200);
+  } else if (deleting && charIdx >= 0) {
+    tw.textContent = current.slice(0, charIdx--);
+    setTimeout(typewrite, 28);
+  } else {
+    deleting = false;
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+    setTimeout(typewrite, 400);
+  }
+}
+typewrite();
+
+// ─── Scroll reveal ───
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => revealObs.observe(r));
+
+// ─── Parallax hero pixels ───
+window.addEventListener('mousemove', (e) => {
+  const px = (e.clientX / window.innerWidth - 0.5) * 18;
+  const py = (e.clientY / window.innerHeight - 0.5) * 10;
+  document.querySelectorAll('.pixel-drift').forEach((el, i) => {
+    const dir = i % 2 === 0 ? 1 : -1;
+    el.style.transform = `translate(${px * dir * 0.6}px, ${py * dir * 0.6}px)`;
+  });
+}, { passive: true });
+</script>
+
+</body>
+</html>
